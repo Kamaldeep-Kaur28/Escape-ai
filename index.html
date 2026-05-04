@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Keeper | DO NOT LOOK AWAY</title>
+    <!-- Creepy Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Nosifer&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #d1d5db;
+            font-family: 'Special Elite', monospace; 
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 50%, #0a0a0a 0%, #000000 85%);
+            height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            padding: 40px 60px;
+        }
+
+        /* TV Static Overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: repeating-linear-gradient(rgba(0,0,0,0) 0, rgba(0,0,0,0.1) 1px, rgba(0,0,0,0) 2px);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Nosifer', cursive; 
+            color: #5c0000;
+            letter-spacing: 2px;
+        }
+
+        /* ---------------- LEFT PANEL ---------------- */
+        .left-panel { width: 22%; z-index: 10; }
+
+        .left-panel h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #ff0000;
+            animation: textGlitch 3s infinite;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            background: rgba(10, 5, 5, 0.8);
+            padding: 20px;
+            border-left: 2px solid #5c0000;
+        }
+
+        .description span { color: #ff0000; font-weight: bold; }
+
+        .skills-title {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.2rem; margin-bottom: 20px; color: #5c0000;
+        }
+
+        .skill-circles { display: flex; gap: 15px; }
+        .circle-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+        .circle {
+            width: 45px; height: 45px;
+            border: 1px solid #333; 
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.2rem; background: #020000;
+            box-shadow: inset 0 0 10px #ff0000;
+        }
+
+        .circle-label { font-size: 0.7rem; color: #555; }
+
+        /* ---------------- CENTER PANEL (GHOST IMAGE) ---------------- */
+        .center-panel {
+            width: 56%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .center-panel::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(ellipse at center, rgba(139, 0, 0, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(40px);
+            animation: pulseAura 4s infinite alternate;
+        }
+
+        @keyframes pulseAura {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .real-monster {
+            width: 100%;
+            max-width: 650px; 
+            -webkit-mask-image: radial-gradient(ellipse at center, black 55%, transparent 95%);
+            mask-image: radial-gradient(ellipse at center, black 55%, transparent 95%);
+            filter: contrast(1.2) brightness(0.8) drop-shadow(0 0 20px #110000);
+            animation: glitchEffect 5s infinite;
+        }
+
+        @keyframes glitchEffect {
+            0%, 96%, 100% { filter: contrast(1.2) brightness(0.8); transform: scale(1) translateX(0); }
+            97% { filter: contrast(1.8) brightness(1.2) drop-shadow(0 0 50px red); transform: scale(1.02) translateX(3px); }
+            98% { filter: contrast(1.3) brightness(0.5); transform: scale(0.99) translateX(-3px); }
+        }
+
+        /* ---------------- RIGHT PANEL ---------------- */
+        .right-panel { width: 22%; z-index: 10; }
+
+        .section-title {
+            font-size: 1.2rem; color: #5c0000; margin-bottom: 20px; text-align: right; 
+        }
+
+        .stats-row { display: flex; justify-content: space-between; margin-bottom: 30px; }
+
+        .level-bar-container {
+            margin-bottom: 40px; background: rgba(10,5,5,0.8); padding: 15px; border-right: 2px solid #5c0000;
+        }
+        
+        .level-text {
+            display: flex; justify-content: space-between; font-size: 0.8rem; color: #777; margin-bottom: 8px;
+        }
+
+        .progress-bar { width: 100%; height: 2px; background: #222; position: relative; }
+        .progress-fill { width: 70%; height: 100%; background: #5c0000; box-shadow: 0 0 10px #ff0000; }
+
+        .bonuses-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 0.85rem;
+            color: #777; margin-bottom: 50px; background: rgba(10,5,5,0.8); padding: 15px;
+        }
+
+        .bonus-item { display: flex; justify-content: space-between; padding-right: 10px; }
+        .bonus-value { color: #900; font-weight: bold; }
+
+        .action-btn {
+            background: transparent; border: none;
+            color: #5c0000; font-family: 'Nosifer', cursive; font-size: 1.6rem;
+            cursor: pointer; text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            transition: all 0.3s; text-align: right; width: 100%;
+            display: flex; flex-direction: column; align-items: flex-end;
+        }
+
+        .action-btn:hover { color: #ff0000; text-shadow: 0 0 20px #ff0000; }
+        .btn-subtext { font-family: 'Special Elite', monospace; font-size: 0.7rem; color: #555; margin-top: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="left-panel">
+        <h1>SHE WAITS</h1>
+        <p class="description">She has been standing on those stairs for hours. <span>Do not let her reach the bottom.</span> If you hear her bones crack... run.</p>
+        
+        <div class="skills-title">◈ CORRUPTION</div>
+        <div class="skill-circles">
+            <div class="circle-item"><div class="circle">🦴</div><span class="circle-label">LV.99</span></div>
+            <div class="circle-item"><div class="circle">🩸</div><span class="circle-label">LV.MAX</span></div>
+            <div class="circle-item"><div class="circle">💀</div><span class="circle-label">LV.???</span></div>
+        </div>
+    </div>
+
+    <!-- CENTER PANEL -->
+    <div class="center-panel">
+        <img src="C:\Users\KOMAL\Documents\Downloads\Creepy.jpg" alt="Nightmare Entity" class="real-monster">
+    </div>
+
+    <div class="right-panel">
+        <div class="section-title">VITALS ◈</div>
+        <div class="stats-row">
+            <div class="circle-item"><div class="circle">0</div><span class="circle-label">HOPE</span></div>
+            <div class="circle-item"><div class="circle">ERR</div><span class="circle-label">PULSE</span></div>
+            <div class="circle-item"><div class="circle">666</div><span class="circle-label">FEAR</span></div>
+        </div>
+
+        <div class="level-bar-container">
+            <div class="level-text"><span>SANITY LEVEL</span><span>CRITICAL</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 15%;"></div></div>
+        </div>
+
+        <div class="section-title">SYSTEM ◈</div>
+        <div class="bonuses-grid">
+            <div class="bonus-item"><span>DOORS</span> <span class="bonus-value">LOCKED</span></div>
+            <div class="bonus-item"><span>LIGHTS</span> <span class="bonus-value">FAILING</span></div>
+            <div class="bonus-item"><span>HELP</span> <span class="bonus-value">NONE</span></div>
+            <div class="bonus-item"><span>STATUS</span> <span class="bonus-value">TRAPPED</span></div>
+        </div>
+
+        <button class="action-btn">
+            TALK TO HER
+            <span class="btn-subtext">◈ SHE IS GETTING CLOSER</span>
+        </button>
+    </div>
+
+    <!-- 🔥 WATSON CHATBOT SCRIPT EMBEDDED HERE 🔥 -->
+    <script>
+      window.watsonAssistantChatOptions = {
+        integrationID: "b1944af1-96e2-4ef3-a427-d1eef098f595", // The ID of this integration.
+        region: "https://integrations.eu-de.assistant.watson.appdomain.cloud", // The region your integration is hosted in.
+        serviceInstanceID: "07759be1-4cde-4477-8582-0f1ddeaba834", // The ID of your service instance.
+        onLoad: async (instance) => { await instance.render(); }
+      };
+      setTimeout(function(){
+        const t=document.createElement('script');
+        t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+      });
+    </script>
+
+</body>
+</html>
